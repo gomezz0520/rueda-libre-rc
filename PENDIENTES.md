@@ -10,10 +10,11 @@
 
 ## Pauta en Meta (cuenta "Rueda Libre RC - Anuncios")
 - [x] Cuenta conectada (COP, America/Bogota).
-- [x] Campaña "RLRC | Navidad 2026 | Tráfico a la página" (id 120250975718420266) creada EN PAUSA: $18.978/día, Colombia 25-50, hasta el 22-dic.
+- [x] Campaña "RLRC | Navidad 2026 | Tráfico a la página" (id 120250975718420266): $18.978/día, Colombia 25-50.
 - [x] 3 anuncios: video Mini Drift, video los 3 carros 27 s, carrusel 5 tarjetas.
-- [ ] Aprobar y activar la campaña.
-- [ ] Vincular Instagram @rueda_libre_rc a la página de Facebook (hoy los anuncios en IG salen con el nombre de la página).
+- [x] Campaña ACTIVA desde el 1-dic (semana de prueba hasta el 7-dic, tope diario $18.978, máx. $132.846 + IVA).
+- [ ] Revisión del día 4 (4-dic) y balance de la semana (8-dic).
+- [x] Instagram @rueda_libre_rc vinculado; los anuncios salen desde esa cuenta.
 - [ ] (Opcional) Instalar el píxel de Meta en la página para medir clics a WhatsApp.
 
 ## Por definir (del negocio)
