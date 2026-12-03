@@ -15,7 +15,9 @@
 - [x] Campaña ACTIVA desde el 1-dic (semana de prueba hasta el 7-dic, tope diario $18.978, máx. $132.846 + IVA).
 - [ ] Revisión del día 4 (4-dic) y balance de la semana (8-dic).
 - [x] Instagram @rueda_libre_rc vinculado; los anuncios salen desde esa cuenta.
-- [ ] (Opcional) Instalar el píxel de Meta en la página para medir clics a WhatsApp.
+- [x] Píxel de Meta instalado (1506313534762519): PageView, InitiateCheckout, Lead, Contact.
+- [x] Botones de WhatsApp en la misma pestaña y formulario sin campos obligatorios.
+- [x] Audience Network quitada de la campaña (solo Facebook e Instagram).
 
 ## Por definir (del negocio)
 - [ ] **Envío:** ¿se cobra aparte o va incluido en el precio? Si va incluido → poner "Envío gratis" en grande.
