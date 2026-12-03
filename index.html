@@ -284,8 +284,15 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--heat-2);border-c
 .lb video{width:min(1000px,100%);background:#000}
 .lb-x{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));background:var(--asphalt-2);border:1px solid var(--line);color:var(--ink);width:44px;height:44px;border-radius:10px;font-size:24px;cursor:pointer}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1506313534762519');
+fbq('track','PageView');
+</script>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1506313534762519&ev=PageView&noscript=1"></noscript>
 
 <div class="strip"><div class="wrap">
   <span>🎄 Precios de temporada: hasta $30.000 de descuento · Envío a toda Colombia</span>
@@ -430,6 +437,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--heat-2);border-c
       <a href="https://www.tiktok.com/@rueda_libre_rc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-tt"/></svg>@rueda_libre_rc</a>
     </div>
     <p style="margin-top:14px">© <span id="yr"></span> Rueda Libre RC</p>
+    <p style="margin-top:6px;font-size:12px">Usamos el píxel de Meta (cookies) para medir nuestros anuncios.</p>
   </div>
   <div>
     <p class="eyebrow" style="margin-bottom:10px">Asesores por WhatsApp</p>
@@ -661,10 +669,16 @@ document.querySelectorAll("a[data-ask]").forEach(el=>{
   el.href = waLink(`Hola, tengo una pregunta sobre el carro ${m.nombre} (REF. ${m.ref}).`);
 });
 // Misma pestaña: dentro del navegador de Facebook/Instagram las pestañas nuevas pueden quedar bloqueadas
-function go(url){ window.location.href = url; }
+function track(ev, params){ try { if (window.fbq) fbq('track', ev, params || {}); } catch(e){} }
+function go(url, tipo, carro){
+  track('Contact', {content_name: carro || 'general', content_category: tipo || 'general'});
+  setTimeout(()=>{ window.location.href = url; }, 350);
+}
 document.addEventListener("click", e=>{
   const f = e.target.closest("button[data-wa]");
-  if (f){ go(waLink(GEN)); return; }
+  if (f){ go(waLink(GEN), 'general'); return; }
+  const wa = e.target.closest('a[href^="https://wa.me/"]');
+  if (wa){ e.preventDefault(); go(wa.href, wa.dataset.ask ? 'pregunta' : 'general', wa.dataset.ask || ''); return; }
   const o = e.target.closest("[data-order]");
   if (o){ openOrder(o.dataset.order); return; }
   const z = e.target.closest("[data-zoom]");
@@ -683,7 +697,7 @@ function openOrder(id){
   $("#o-ref").textContent = `REF. ${current.ref} · Escala ${current.escala}`;
   $("#o-qty").value = 1; $("#o-err").hidden = true; $("#o-ship").textContent = CONFIG.envio;
   updateTotal(); $("#sheet").hidden = false; document.body.style.overflow = "hidden";
-  setTimeout(()=>$("#o-name-in").focus(), 50);
+  track('InitiateCheckout', {content_name: current.nombre, content_ids: [current.ref], value: current.precio, currency: 'COP'});
 }
 function closeOrder(){ $("#sheet").hidden = true; document.body.style.overflow = ""; }
 function qty(){ return Math.min(20, Math.max(1, parseInt($("#o-qty").value)||1)); }
@@ -717,11 +731,12 @@ $("#order").addEventListener("submit", e=>{
     `Quedo atento(a) a la confirmación y al valor del envío. ¡Gracias!`
   ].filter(l=>l!==null).join("\n");
   closeOrder();
-  go(waLink(lines));
+  track('Lead', {content_name: m.nombre, content_ids: [m.ref], value: m.precio * q, currency: 'COP'});
+  go(waLink(lines), 'pedido', m.nombre);
 });
 $("#o-ask").addEventListener("click", ()=>{
   const m = current; closeOrder();
-  go(waLink(`Hola, vi la página de ${CONFIG.marca} y tengo una pregunta sobre el carro ${m.nombre} (REF. ${m.ref}).`));
+  go(waLink(`Hola, vi la página de ${CONFIG.marca} y tengo una pregunta sobre el carro ${m.nombre} (REF. ${m.ref}).`), 'pregunta', m.nombre);
 });
 
 /* ============ countdown ============ */
