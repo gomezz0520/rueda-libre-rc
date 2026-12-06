@@ -12,7 +12,8 @@
 <meta property="og:image" content="img/logo-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800;900&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800;900&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800;900&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"></noscript>
 <style>
 /* Layout: pit-lane. Dark asphalt page, silver "showroom" panels for each car (matching the brushed-metal spec sheets), one hot racing orange for every buy action. */
 :root{
@@ -326,7 +327,7 @@ fbq('track','PageView');
     </div>
   </div>
   <div class="hero-stage">
-    <div class="hero-panel"><video class="auto" id="hero-vid" src="video/drift.mp4" poster="video/drift.jpg" autoplay muted playsinline preload="auto" aria-label="Video del carro Drift S814 andando"></video><button class="tap-play" type="button" aria-label="Reproducir video">▶</button><span class="live" id="hero-live">● Drift · Grabado en Medellín</span><div class="dots" id="hero-dots" role="tablist" aria-label="Elegir video"></div><div class="hero-bar"><i id="hero-prog"></i></div></div>
+    <div class="hero-panel"><video class="auto" id="hero-vid" src="video/drift-m.mp4" poster="video/drift-m.jpg" muted playsinline preload="none" aria-label="Video del carro Drift S814 andando"></video><button class="tap-play" type="button" aria-label="Reproducir video">▶</button><span class="live" id="hero-live">● Drift · Grabado en Medellín</span><div class="dots" id="hero-dots" role="tablist" aria-label="Elegir video"></div><div class="hero-bar"><i id="hero-prog"></i></div></div>
     <div class="hero-tag" id="hero-tag">¡Derrapa!</div>
     <div class="hero-spec" id="hero-spec">
       <div><b>4x4</b>Tracción</div>
@@ -521,7 +522,7 @@ const CONFIG = {
 const MODELOS = [
   {
     id:"drift", anchor:"m-drift", nombre:"Drift", ref:"S814", escala:"1:20",
-    img:"img/drift-s814-foto.jpg", video:"video/drift.mp4", poster:"video/drift.jpg", ficha:"img/drift-s814-ficha.jpg",
+    img:"img/drift-s814-foto.jpg", video:"video/drift-m.mp4", poster:"video/drift-m.jpg", ficha:"img/drift-s814-ficha.jpg",
     precio:130000, precioAntes:160000, stock:"Pocas unidades para diciembre",
     pitch:"Estilo deportivo clásico con alerón, faros LED y llantas para derrapar. Viene con conos, barriles y llantas extra para armar tu propia pista.",
     specs:[["i-light","LED","Luces"],["i-4x4","4x4","Tracción"],["i-flag","Drift","Derrape"],["i-range","15 m","Alcance"]],
@@ -531,7 +532,7 @@ const MODELOS = [
   },
   {
     id:"mini", anchor:"m-mini", nombre:"Mini Drift", ref:"CXL800-302A", escala:"1:64",
-    img:"img/minidrift-cxl800-foto.jpg", video:"video/minidrift.mp4", poster:"video/minidrift.jpg", ficha:"img/minidrift-cxl800-ficha.jpg",
+    img:"img/minidrift-cxl800-foto.jpg", video:"video/minidrift-m.mp4", poster:"video/minidrift-m.jpg", ficha:"img/minidrift-cxl800-ficha.jpg",
     precio:100000, precioAntes:125000, stock:"Ideal para regalo de niño",
     pitch:"Camioneta de lujo en miniatura que se maneja desde el celular. Carga rápida y cabe en la palma de la mano.",
     specs:[["i-phone","App","Control"],["i-4x4","4x4","Tracción"],["i-clock","30 min","Duración"],["i-range","15 m","Alcance"]],
@@ -541,7 +542,7 @@ const MODELOS = [
   },
   {
     id:"land", anchor:"m-land", nombre:"Land Cruiser", ref:"MN82-PRO", escala:"1:16",
-    img:"img/landcruiser-mn82-foto.jpg", video:"video/landcruiser.mp4", poster:"video/landcruiser.jpg", ficha:"img/landcruiser-mn82-ficha.jpg",
+    img:"img/landcruiser-mn82-foto.jpg", video:"video/landcruiser-m.mp4", poster:"video/landcruiser-m.jpg", ficha:"img/landcruiser-mn82-ficha.jpg",
     precio:330000, precioAntes:360000, stock:"El más pedido por adultos",
     pitch:"Pickup todoterreno con chasis reforzado, snorkel y llantas de tacos. Sube, baja y se ve como la real.",
     specs:[["i-bolt","7.4 V","Batería"],["i-4x4","4x4","Tracción"],["i-flag","2 vel.","Velocidad"],["i-range","30 m","Alcance"]],
@@ -590,7 +591,7 @@ $("#grid").innerHTML = MODELOS.map(m => `
 
 /* ============ reels ============ */
 $("#reels").innerHTML = MODELOS.map(m=>`<button class="reel" type="button" data-video="${m.id}" aria-label="Ver video del ${m.nombre}">
-  <video src="${m.video}" poster="${m.poster}" muted autoplay loop playsinline preload="metadata"></video>
+  <video src="${m.video}" poster="${m.poster}" muted loop playsinline preload="none"></video>
   <span><b>${m.nombre}</b><small>▶ Míralo en acción</small></span></button>`).join("");
 /* Autoplay en celular: los videos deben estar silenciados como propiedad (no solo atributo).
    Si el celular lo bloquea (ahorro de batería / ahorro de datos), arrancan con el primer toque
@@ -605,12 +606,21 @@ autoVids.forEach(v=>{
   v.addEventListener("playing", ()=>box.classList.remove("is-paused"));
   v.addEventListener("pause", ()=>box.classList.add("is-paused"));
 });
-if ("IntersectionObserver" in window){
-  const io = new IntersectionObserver(es=>es.forEach(en=>{ const v = en.target;
-    if (en.isIntersecting){ visible.add(v); tryPlay(v); } else { visible.delete(v); v.pause(); } }),{threshold:.35});
-  autoVids.forEach(v=>io.observe(v));
-} else autoVids.forEach(tryPlay);
-["touchstart","pointerdown","scroll","keydown"].forEach(ev=>window.addEventListener(ev, ()=>visible.forEach(v=>{ if (v.paused) tryPlay(v); }), {passive:true}));
+// Ahorro de datos o conexión 2G: los videos no arrancan solos; se ven con el botón de play
+const conn = navigator.connection || {};
+const LITE = !!(conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""));
+function startVideos(){
+  if (LITE) return;
+  if ("IntersectionObserver" in window){
+    const io = new IntersectionObserver(es=>es.forEach(en=>{ const v = en.target;
+      if (en.isIntersecting){ visible.add(v); tryPlay(v); } else { visible.delete(v); v.pause(); } }),{threshold:.35});
+    autoVids.forEach(v=>io.observe(v));
+  } else autoVids.forEach(tryPlay);
+  ["touchstart","pointerdown","scroll","keydown"].forEach(ev=>window.addEventListener(ev, ()=>visible.forEach(v=>{ if (v.paused) tryPlay(v); }), {passive:true}));
+}
+// Primero carga el texto, las fotos y los botones; los videos después
+if (document.readyState === "complete") setTimeout(startVideos, 300);
+else window.addEventListener("load", ()=>setTimeout(startVideos, 300), {once:true});
 const heroBtn = document.querySelector(".tap-play");
 if (heroBtn) heroBtn.addEventListener("click", ()=>tryPlay(document.querySelector(".hero-panel video")));
 
@@ -638,8 +648,14 @@ function showHero(i){
 hv.addEventListener("ended", ()=>showHero(heroIdx + 1));
 hv.addEventListener("timeupdate", ()=>{ if (hv.duration) $("#hero-prog").style.width = (hv.currentTime / hv.duration * 100) + "%"; });
 $("#hero-dots").addEventListener("click", e=>{ const b = e.target.closest("[data-hero]"); if (b) showHero(+b.dataset.hero); });
-// precargar los siguientes videos para que el cambio sea inmediato
-hv.addEventListener("canplaythrough", ()=>HERO.slice(1).forEach(h=>{ const l = document.createElement("link"); l.rel = "preload"; l.as = "video"; l.href = MODELOS.find(x=>x.id===h.id).video; document.head.appendChild(l); }), {once:true});
+// precargar solo el siguiente video de la portada, cuando el actual va por la mitad
+const preloaded = new Set();
+hv.addEventListener("timeupdate", ()=>{
+  if (!hv.duration || hv.currentTime / hv.duration < 0.5) return;
+  const next = MODELOS.find(x=>x.id===HERO[(heroIdx + 1) % HERO.length].id).video;
+  if (preloaded.has(next)) return; preloaded.add(next);
+  const l = document.createElement("link"); l.rel = "preload"; l.as = "video"; l.href = next; document.head.appendChild(l);
+});
 
 /* ============ comparison table ============ */
 const yes = v => v ? `<span class="yes">Sí</span>` : `<span class="no">No</span>`;
