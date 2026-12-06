@@ -22,6 +22,9 @@
 - [x] Botones de WhatsApp en la misma pestaña y formulario sin campos obligatorios.
 - [x] Audience Network quitada de la campaña (solo Facebook e Instagram).
 
+## Página
+- [x] Página más liviana para celulares (5-dic): lista con 325 KB, ~1,1 MB en los primeros 8 s (antes 8,2 MB).
+
 ## Por definir (del negocio)
 - [ ] **Envío:** ¿se cobra aparte o va incluido en el precio? Si va incluido → poner "Envío gratis" en grande.
 - [ ] **Garantía:** ¿hay garantía? ¿De cuántos días? → agregar a preguntas frecuentes.
