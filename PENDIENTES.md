@@ -15,7 +15,8 @@
 - [x] Campaña ACTIVA desde el 1-dic (semana de prueba hasta el 7-dic, tope diario $18.978, máx. $132.846 + IVA).
 - [x] Revisión del día 4: 794 visitas, 1 contacto, 0 ventas. Campaña de tráfico PAUSADA el 5-dic (gastó $81.312).
 - [x] Plan B creado EN PAUSA: campaña de mensajes a Instagram Direct y Messenger (id 120251096871200266), $51.534 total hasta el 9-dic, 2 videos con botón "Enviar mensaje".
-- [ ] Activar el plan B y balance (8-dic).
+- [x] Plan B ACTIVO desde el 5-dic en la noche (hasta el 9-dic).
+- [ ] Revisión del plan B (8-dic) y balance final de la semana de prueba (10-dic).
 - [ ] (Más adelante) Número exclusivo de ventas con WhatsApp Business para anuncios que abren WhatsApp.
 - [x] Instagram @rueda_libre_rc vinculado; los anuncios salen desde esa cuenta.
 - [x] Píxel de Meta instalado (1506313534762519): PageView, InitiateCheckout, Lead, Contact.
