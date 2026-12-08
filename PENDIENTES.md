@@ -26,6 +26,10 @@
 ## Página
 - [x] Página más liviana para celulares (5-dic): lista con 325 KB, ~1,1 MB en los primeros 8 s (antes 8,2 MB).
 
+## Inventario
+- [x] Land Cruiser MN82-PRO AGOTADA y sin reposición (8-dic): marcada en la página.
+- [ ] Quitarla de los creativos que la muestran (video de los 3 carros, imágenes 'los 3 juntos', carrusel).
+
 ## Por definir (del negocio)
 - [ ] **Envío:** ¿se cobra aparte o va incluido en el precio? Si va incluido → poner "Envío gratis" en grande.
 - [ ] **Garantía:** ¿hay garantía? ¿De cuántos días? → agregar a preguntas frecuentes.
