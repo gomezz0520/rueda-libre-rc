@@ -543,7 +543,7 @@ const MODELOS = [
   {
     id:"land", anchor:"m-land", nombre:"Land Cruiser", ref:"MN82-PRO", escala:"1:16",
     img:"img/landcruiser-mn82-foto.jpg", video:"video/landcruiser-m.mp4", poster:"video/landcruiser-m.jpg", ficha:"img/landcruiser-mn82-ficha.jpg",
-    precio:330000, precioAntes:360000, stock:"El más pedido por adultos",
+    precio:330000, precioAntes:360000, stock:"Últimas unidades · no vuelve a llegar", consultar:true,
     pitch:"Pickup todoterreno con chasis reforzado, snorkel y llantas de tacos. Sube, baja y se ve como la real.",
     specs:[["i-bolt","7.4 V","Batería"],["i-4x4","4x4","Tracción"],["i-flag","2 vel.","Velocidad"],["i-range","30 m","Alcance"]],
     tabla:{ bateria:"7.4 V recargable", duracion:"≈ 30 min", carga:"≈ 1 hora", alcance:"30 m", control:"2 pilas AA", material:"Metal y plástico", app:false, drift:false, vel:true },
@@ -583,7 +583,7 @@ $("#grid").innerHTML = MODELOS.map(m => `
         <span class="stock">${m.stock}</span>
       </div>
       <div class="card-actions">
-        <button class="btn btn-heat" type="button" data-order="${m.id}"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Pedir por WhatsApp</button>
+        ${m.consultar ? `<a class="btn btn-heat" href="#" data-ask="${m.id}" data-consulta="1"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Consultar disponibilidad</a>` : `<button class="btn btn-heat" type="button" data-order="${m.id}"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Pedir por WhatsApp</button>`}
         <a class="link-btn" href="#" data-ask="${m.id}" style="text-align:center">Tengo una pregunta sobre este carro</a>
       </div>
     </div>
@@ -682,7 +682,9 @@ document.querySelectorAll("[data-wa]").forEach(el=>{
 });
 document.querySelectorAll("a[data-ask]").forEach(el=>{
   const m = MODELOS.find(x=>x.id===el.dataset.ask);
-  el.href = waLink(`Hola, tengo una pregunta sobre el carro ${m.nombre} (REF. ${m.ref}).`);
+  el.href = waLink(el.dataset.consulta
+    ? `Hola, ¿todavía tienen disponible la ${m.nombre} (REF. ${m.ref})?`
+    : `Hola, tengo una pregunta sobre el carro ${m.nombre} (REF. ${m.ref}).`);
 });
 // Misma pestaña: dentro del navegador de Facebook/Instagram las pestañas nuevas pueden quedar bloqueadas
 function track(ev, params){ try { if (window.fbq) fbq('track', ev, params || {}); } catch(e){} }
