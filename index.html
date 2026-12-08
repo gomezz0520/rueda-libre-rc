@@ -124,6 +124,11 @@ section{padding-block:72px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 @media (max-width:980px){.grid{grid-template-columns:1fr;max-width:620px;margin:0 auto}}
 .card{background:var(--asphalt-2);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card.agotado .card-img img{filter:grayscale(1);opacity:.55}
+.card.agotado .price,.card.agotado .price-old,.card.agotado .off{opacity:.45}
+.sold{position:absolute;inset:auto 0 42%;margin:auto;width:max-content;background:var(--ink-dark);color:#fff;font-family:var(--f-display);font-weight:900;font-style:italic;font-size:30px;letter-spacing:.06em;text-transform:uppercase;padding:8px 22px;border-radius:10px;transform:rotate(-6deg);border:2px solid #fff}
+.btn-off{background:var(--asphalt);color:var(--ink-dim);border:2px dashed var(--line);cursor:default}
+.btn-off:hover{transform:none}
 .card-img{position:relative;background:var(--studio);aspect-ratio:4/3;max-width:100%;display:grid;place-items:center;overflow:hidden}
 .card-img img{width:100%;height:100%;object-fit:contain;transition:transform .5s}
 .play{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;background:var(--ink-dark);color:#fff;border:0;border-radius:999px;padding:9px 14px 9px 10px;font:700 13px var(--f-body);cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
@@ -383,7 +388,7 @@ fbq('track','PageView');
   <div class="who" style="margin-top:44px">
     <div class="who-item"><h3>Para el que quiere derrapar</h3><p>El <a href="#m-drift">Drift S814</a> trae modo derrape y viene con conos, barriles y llantas extra para armar la pista en la sala. Es el más vistoso para jugar en piso liso.</p></div>
     <div class="who-item"><h3>Para jugar desde el celular</h3><p>El <a href="#m-mini">Mini Drift</a> se maneja con la app móvil. Es pequeño (1:64), se carga en 30 min y cabe en cualquier lado.</p></div>
-    <div class="who-item"><h3>Para el aficionado</h3><p>La <a href="#m-land">Land Cruiser MN82-PRO</a> es la más grande (1:16): 7.4 V, chasis reforzado, 2 velocidades y 30 m de alcance.</p></div>
+    <div class="who-item"><h3>Para regalar sin riesgo</h3><p>Lo pagas cuando te llega, en cualquier ciudad de Colombia. Si tienes dudas, <a href="#" data-wa="general">escríbenos</a> y te ayudamos a escoger.</p></div>
   </div>
 </div></section>
 
@@ -543,7 +548,7 @@ const MODELOS = [
   {
     id:"land", anchor:"m-land", nombre:"Land Cruiser", ref:"MN82-PRO", escala:"1:16",
     img:"img/landcruiser-mn82-foto.jpg", video:"video/landcruiser-m.mp4", poster:"video/landcruiser-m.jpg", ficha:"img/landcruiser-mn82-ficha.jpg",
-    precio:330000, precioAntes:360000, stock:"Últimas unidades · no vuelve a llegar", consultar:true,
+    precio:330000, precioAntes:360000, stock:"Agotado · no vuelve a llegar", agotado:true,
     pitch:"Pickup todoterreno con chasis reforzado, snorkel y llantas de tacos. Sube, baja y se ve como la real.",
     specs:[["i-bolt","7.4 V","Batería"],["i-4x4","4x4","Tracción"],["i-flag","2 vel.","Velocidad"],["i-range","30 m","Alcance"]],
     tabla:{ bateria:"7.4 V recargable", duracion:"≈ 30 min", carga:"≈ 1 hora", alcance:"30 m", control:"2 pilas AA", material:"Metal y plástico", app:false, drift:false, vel:true },
@@ -562,12 +567,12 @@ function waLink(text, num){ return `https://wa.me/${num || asesor().numero}?text
 
 /* ============ render cards ============ */
 $("#grid").innerHTML = MODELOS.map(m => `
-  <article class="card" id="${m.anchor}">
+  <article class="card${m.agotado ? " agotado" : ""}" id="${m.anchor}">
     <div class="card-img">
       <img src="${m.img}" alt="Carro ${m.nombre} REF. ${m.ref}" loading="lazy">
       <span class="badge">REF. ${m.ref}</span>${m.extras.some(e=>e.includes('kit de pista'))?'<span class="badge" style="top:44px;background:var(--heat)">+ Kit de pista gratis</span>':''}
       <span class="badge badge-scale">Escala ${m.escala}</span>
-      <button class="play" type="button" data-video="${m.id}"><i>▶</i>Verlo andar</button>
+      ${m.agotado ? `<span class="sold">Agotado</span>` : `<button class="play" type="button" data-video="${m.id}"><i>▶</i>Verlo andar</button>`}
     </div>
     <div class="card-body">
       <div><h3>${m.nombre}</h3><p class="ref">CARRO A CONTROL REMOTO · ${m.escala}</p></div>
@@ -583,14 +588,14 @@ $("#grid").innerHTML = MODELOS.map(m => `
         <span class="stock">${m.stock}</span>
       </div>
       <div class="card-actions">
-        ${m.consultar ? `<a class="btn btn-heat" href="#" data-ask="${m.id}" data-consulta="1"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Consultar disponibilidad</a>` : `<button class="btn btn-heat" type="button" data-order="${m.id}"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Pedir por WhatsApp</button>`}
-        <a class="link-btn" href="#" data-ask="${m.id}" style="text-align:center">Tengo una pregunta sobre este carro</a>
+        ${m.agotado ? `<span class="btn btn-off" aria-disabled="true">Agotado</span><a class="link-btn" href="#m-drift" style="text-align:center">Ver el Drift S814, también en metal →</a>` : `<button class="btn btn-heat" type="button" data-order="${m.id}"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-wa"/></svg>Pedir por WhatsApp</button>`}
+        ${m.agotado ? "" : `<a class="link-btn" href="#" data-ask="${m.id}" style="text-align:center">Tengo una pregunta sobre este carro</a>`}
       </div>
     </div>
   </article>`).join("");
 
 /* ============ reels ============ */
-$("#reels").innerHTML = MODELOS.map(m=>`<button class="reel" type="button" data-video="${m.id}" aria-label="Ver video del ${m.nombre}">
+$("#reels").innerHTML = MODELOS.filter(m=>!m.agotado).map(m=>`<button class="reel" type="button" data-video="${m.id}" aria-label="Ver video del ${m.nombre}">
   <video src="${m.video}" poster="${m.poster}" muted loop playsinline preload="none"></video>
   <span><b>${m.nombre}</b><small>▶ Míralo en acción</small></span></button>`).join("");
 /* Autoplay en celular: los videos deben estar silenciados como propiedad (no solo atributo).
@@ -627,8 +632,7 @@ if (heroBtn) heroBtn.addEventListener("click", ()=>tryPlay(document.querySelecto
 /* ============ portada: rota entre los 3 videos ============ */
 const HERO = [
   { id:"drift", tag:"¡Derrapa!",           spec:[["4x4","Tracción"],["1:20","Escala"],["LED","Luces"]] },
-  { id:"mini",  tag:"¡Con app!",  spec:[["App","Control"],["1:64","Escala"],["30 min","Duración"]] },
-  { id:"land",  tag:"¡Todoterreno!",       spec:[["7.4 V","Batería"],["1:16","Escala"],["30 m","Alcance"]] }
+  { id:"mini",  tag:"¡Con app!",  spec:[["App","Control"],["1:64","Escala"],["30 min","Duración"]] }
 ];
 let heroIdx = 0;
 const hv = $("#hero-vid");
@@ -664,7 +668,7 @@ const rows = [
   ["Duración por carga", m=>m.tabla.duracion],["Tiempo de carga", m=>m.tabla.carga],["Alcance", m=>m.tabla.alcance],
   ["Pilas del control", m=>m.tabla.control],["Tracción 4x4", ()=>yes(true)],["Luces", ()=>yes(true)],
   ["Derrape / drift", m=>yes(m.tabla.drift)],["Control por app", m=>yes(m.tabla.app)],["Control de velocidad", m=>yes(m.tabla.vel)],
-  ["Precio", m=>m.precio?cop(m.precio):`<span class="no">Por WhatsApp</span>`]
+  ["Precio", m=>m.agotado?`<span class="no">Agotado</span>`:(m.precio?cop(m.precio):`<span class="no">Por WhatsApp</span>`)]
 ];
 $("#cmp").innerHTML = `<thead><tr><th>Modelo</th>${MODELOS.map(m=>`<th>${m.nombre}</th>`).join("")}</tr></thead>
   <tbody>${rows.map(r=>`<tr><th>${r[0]}</th>${MODELOS.map(m=>`<td>${r[1](m)}</td>`).join("")}</tr>`).join("")}</tbody>`;
